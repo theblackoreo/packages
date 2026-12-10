@@ -1,5 +1,4 @@
 import type { Options } from "../../BaseConversation.js";
-import type { BaseConnection } from "../../utils/BaseConnection.js";
 import {
   setSetupStrategy,
   setupWebRTCSession,
@@ -8,7 +7,6 @@ import {
 import { MediaDeviceOutput } from "./output.js";
 import { MediaDeviceInput } from "./input.js";
 import { WebSocketConnection } from "../../utils/WebSocketConnection.js";
-import { WebRTCConnection } from "../../utils/WebRTCConnection.js";
 import { attachInputToConnection } from "../../utils/attachInputToConnection.js";
 import { attachConnectionToOutput } from "../../utils/attachConnectionToOutput.js";
 import { createConnection } from "../../utils/ConnectionFactory.js";
@@ -184,7 +182,9 @@ export async function webSessionSetup(
         try {
           await wakeLock?.release();
           wakeLock = null;
-        } catch (_e) {}
+        } catch {
+          // Releasing the wake lock is best-effort.
+        }
       },
     };
   } catch (error) {
@@ -197,7 +197,9 @@ export async function webSessionSetup(
     try {
       await wakeLock?.release();
       wakeLock = null;
-    } catch (_e) {}
+    } catch {
+      // Releasing the wake lock is best-effort.
+    }
     discardStashedAudioContext();
     throw error;
   }
