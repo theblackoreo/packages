@@ -1,5 +1,11 @@
 # @elevenlabs/convai-widget-embed
 
+## 0.32.0
+
+### Patch Changes
+
+- 40702e3: Keep audio tags out of a voice-capable agent's greeting when a persistent chat is restored after a reload or page change. The restored greeting showed tags such as `[happy]` that the widget had hidden before the reload.
+
 ## 0.31.2
 
 ### Patch Changes
